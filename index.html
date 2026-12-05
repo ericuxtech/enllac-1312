@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disponible el 13 de desembre</title>
+</head>
+<body>
+  <p id="estat">Comprovant data...</p>
+  <a id="enllac" href="https://open.spotify.com/playlist/EL_TEU_ID" style="display:none;">
+    Obrir la playlist
+  </a>
+
+  <script>
+    // 13 de desembre de 2026 a les 00:00 (hora local del dispositiu)
+    const dataDesbloqueig = new Date(2026, 11, 13, 0, 0, 0);
+
+    function comprovaData() {
+      const ara = new Date();
+      const estat = document.getElementById("estat");
+      const enllac = document.getElementById("enllac");
+
+      if (ara >= dataDesbloqueig) {
+        estat.textContent = "Ja està disponible:";
+        enllac.style.display = "inline-block";
+      } else {
+        estat.textContent = "Aquest enllaç no s'obrirà fins al 13 de desembre de 2026.";
+        enllac.style.display = "none";
+      }
+    }
+
+    comprovaData();
+  </script>
+</body>
+</html>
